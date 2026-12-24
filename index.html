@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timer Tabata</title>
+<meta name="claude:search" content="Timer Tabata dan interval HIIT dengan rencana latihan yang bisa disimpan. Atur durasi persiapan, latihan, istirahat, ronde, dan set, lalu jalankan dengan warna fase dan bunyi penanda.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="daftar">
+<h1>Timer Tabata</h1>
+<div id="legenda"><span><i style="background:var(--c0)"></i>Persiapan</span><span><i style="background:var(--c1)"></i>Latihan</span><span><i style="background:var(--c2)"></i>Istirahat</span><span><i style="background:var(--c3)"></i>Istirahat set</span></div>
+<div id="list"></div>
+<div class="row"><button id="baru">Buat latihan baru</button></div>
+<p><small id="info">Latihan tersimpan di browser perangkat ini.</small></p>
+</section>
+<section id="form" hidden>
+<h2 id="judul"></h2>
+<input id="nama" maxlength="40" placeholder="Nama kegiatan, mis. Plank">
+<div id="fields"></div>
+<label for="daftargerak" style="display:block">Nama gerakan, satu per baris (opsional)<textarea id="daftargerak" rows="4" placeholder="Squat&#10;Push-up&#10;Mountain climber"></textarea></label>
+<p id="ringkas"></p>
+<div class="row"><button id="batal">Batal</button><button class="main" id="simpan">Simpan latihan</button></div>
+</section>
+</main>
+<div id="run" hidden>
+<button id="bisu"></button>
+<div id="kegiatan"></div><div id="fase"></div><div id="lanjutan"></div><div id="gerak"></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle id="isi" cx="50" cy="50" r="46" pathLength="100"/></svg><div id="angka"></div></div>
+<div id="hitung"></div><div id="next"></div><div id="total"></div>
+<div class="row" id="kontrol"><button id="stop">Berhenti</button><button id="jeda">Jeda</button><button id="lewati">Lewati</button></div>
+<div id="tanya" hidden>Berhenti latihan? Progres tidak disimpan.<div class="row"><button id="urung">Lanjutkan</button><button id="ya">Ya, berhenti</button></div></div>
+</div>
+<script src="app.js"></script>
+<script src="kalender.js"></script>
+</body>
+</html>
