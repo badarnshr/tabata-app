@@ -1,0 +1,12 @@
+# Peta Jalan Aplikasi Tabata
+Status saat ini: Tahap pengembangan fitur dasar.
+
+## Daftar Fitur & Progres
+- [x] Tampilan dasar & Timer Tabata (index.html, style.css, app.js)
+- [ ] Kalender riwayat latihan (kalender.js) -> SEDANG DIKERJAKAN
+- [ ] Profil pengguna & statistik latihan
+- [ ] Pengaturan suara / notifikasi timer
+- [ ] Mode PWA (agar bisa di-install di HP)
+
+## Catatan Terakhir
+- Terakhir berhenti di: Menyiapkan struktur dasar kalender.
