@@ -1,0 +1,17 @@
+Catatan proyek: Timer Tabata (per 24 Desember 2026)
+
+1. Link: https://claude.ai/artifact/TFiefsu5PqyeTrQs5RzZ9g (hanya Anda yang bisa membukanya, kecuali sudah Anda bagikan).
+2. Latihan: buat, ubah, hapus (dengan konfirmasi); atur persiapan, latihan, istirahat, ronde, set, istirahat antar set, dan nama gerakan.
+3. Timer: warna neon per fase, hitung mundur, peluit (1x mulai latihan, 2x selesai), jeda, lewati, bisu, konfirmasi berhenti.
+4. Tampilan lapangan: mendatar dan tegak, tombol tetap di bawah. Nama gerakan dominan saat latihan, nama fase dominan saat istirahat, dengan label “Selanjutnya” dan “Setelah ini”.
+5. Kalender: pilih tanggal dan hari latihan bebas, program 1–12 minggu.
+6. Profil (kelompok): Saya, Atlet A, Atlet B, dan seterusnya.
+7. Evaluasi: skala 1–5 plus catatan; status tepat, digeser (susulan sampai 7 hari), sebagian, terlewat; rekap bulanan per kelompok.
+8. File: index.html, style.css, app.js (latihan dan timer), kalender.js (jadwal dan evaluasi; dimuat setelah app.js).
+9. Data latihan: profil = daftar latihan {id, nama, siap, kerja, rehat, ronde, set, antar, gerak}. Ini bukan kelompok.
+10. Data kalender: jadwal = {id, tgl, pid, nama, siapa, status, skala, catatan, ekstra}; kel = kelompok {id, nama}.
+11. Variabel timer: q (daftar fase), i (fase aktif), end, sisa (saat jeda), senyap.
+12. Fungsi utama: fase, render, edit, mulai, tick, selesai, keluar (app.js); kal, rekam (kalender.js, yang juga membungkus mulai, selesai, keluar).
+13. localStorage: tabata, tabata-jadwal, tabata-kelompok, tabata-bisu. Data hanya ada di perangkat itu.
+14. Belum ada: cadangkan/pulihkan data, saran penyesuaian, grafik tren.
+15. Belum diputuskan: nama baru aplikasi (usulan: Ritme Latih).
