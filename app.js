@@ -57,3 +57,22 @@ $('ya').onclick=keluar;
 $('bisu').onclick=()=>{senyap=!senyap;try{localStorage.setItem('tabata-bisu',senyap?'1':'0')}catch(e){}labelBisu()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('run').hidden)awake()});
 render();
+$('cadang').onclick=async()=>{
+  const data={};
+  try{
+    ['tabata','tabata-jadwal','tabata-kelompok','tabata-bisu'].forEach(k=>data[k]=localStorage.getItem(k));
+  }catch(e){
+    $('info').textContent='Data tidak bisa dibaca dari browser ini.';
+    return;
+  }
+  const kotak=$('hasil');
+  kotak.value=JSON.stringify(data);
+  kotak.hidden=false;
+  kotak.select();
+  try{
+    await navigator.clipboard.writeText(kotak.value);
+    $('info').textContent='Cadangan tersalin. Tempel dan simpan di Catatan atau WhatsApp.';
+  }catch(e){
+    $('info').textContent='Salin semua teks di kotak, lalu simpan di Catatan atau WhatsApp.';
+  }
+};
