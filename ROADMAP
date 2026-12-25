@@ -36,6 +36,8 @@ Status per 25 Desember 2026: audit UI/UX selesai, berikutnya grafik tren.
 - [x] Kalender dua kolom di layar lebar
 - [x] Jarak dan susunan Kalender dirapikan
 - [x] Font "Melaju" untuk nama aplikasi dan angka durasi
+- [x] Ubin kemenangan di Kalender
+- [x] Transisi tab halus dan posisinya tetap
 
 ## Belum selesai
 - [x] Perbaiki pesan saat berhenti latihan
