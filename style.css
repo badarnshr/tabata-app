@@ -139,3 +139,10 @@ main:has(#kal:not([hidden])){max-width:900px}
 #kal:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 #hari{margin-top:0;padding-top:0;border:0}
 }
+/* Agenda mendatang */
+#agenda{margin-bottom:24px}
+#agenda p{margin:0 0 8px;font-weight:600}
+.opsi{display:flex;gap:6px;margin-bottom:8px}
+.opsi button{flex:1;padding:8px}
+.opsi .on{background:var(--ink);color:var(--bg)}
+#agenda>button{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin-top:6px;padding:10px 16px;border-radius:14px;text-align:left}
