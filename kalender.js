@@ -85,3 +85,11 @@ const judul=el('h3','Agenda mendatang');
 $('agenda').replaceChildren(...kosong,judul,opsi,...(isi.length?isi:[el('small','Belum ada jadwal di rentang ini.')]))}
 const kal0=kal;
 kal=()=>{kal0();agenda()};
+/* Ubin kemenangan */
+const sudahPop=new Set();
+const kal1=kal;
+kal=()=>{kal1();const bulan=iso(bln).slice(0,7);
+$('grid').querySelectorAll('button').forEach(b=>{const t=bulan+'-'+String(parseInt(b.textContent)).padStart(2,'0');
+const a=jadwal.filter(e=>e.tgl===t),s=['tepat','digeser','sebagian'].find(x=>a.some(e=>status(e)===x));
+if(!s)return;b.classList.add('menang');b.style.setProperty('--w',WARNA[s]);
+if(!$('kal').hidden&&!sudahPop.has(t)){sudahPop.add(t);b.classList.add('pop')}})};
