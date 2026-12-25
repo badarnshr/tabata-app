@@ -1,6 +1,6 @@
 # Peta Jalan Aplikasi Tabata
 
-Status per 25 Desember 2026: audit UI/UX berjalan.
+Status per 25 Desember 2026: audit UI/UX selesai, berikutnya grafik tren.
 
 ## Sudah selesai
 
@@ -34,6 +34,8 @@ Status per 25 Desember 2026: audit UI/UX berjalan.
 - [x] Perapian jarak halaman utama
 - [x] Halaman utama adaptif di layar lebar
 - [x] Kalender dua kolom di layar lebar
+- [x] Jarak dan susunan Kalender dirapikan
+- [x] Font "Melaju" untuk nama aplikasi dan angka durasi
 
 ## Belum selesai
 - [x] Perbaiki pesan saat berhenti latihan
