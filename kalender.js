@@ -74,7 +74,14 @@ const opsi=el('div','');opsi.className='opsi';
 [[1,'Besok'],[3,'3 hari'],[7,'7 hari']].forEach(([n,t])=>{const b=el('button',t,()=>{rentang=n;agenda()});b.className=n===rentang?'on':'';b.setAttribute('aria-pressed',n===rentang);opsi.append(b)});
 const isi=a.map(e=>{const p=profil.find(x=>x.id===e.pid),tgl=new Date(e.tgl+'T00:00');
 const b=el('button','',()=>{pilih=e.tgl;bln=new Date(tgl.getFullYear(),tgl.getMonth(),1);hariPilih.clear();hariPilih.add(tgl.getDay());kal()});
-b.append(el('b',p?p.nama:e.nama),el('small',tgl.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})+' · '+namaK(e.siapa)));return b});
-$('agenda').replaceChildren(el('p','Agenda mendatang'),opsi,...(isi.length?isi:[el('small','Belum ada jadwal.')]))}
+b.className='item';
+const t=el('span',''),k=el('span','');t.className='tgl';k.className='ket2';
+t.append(el('strong',tgl.getDate()),el('span',tgl.toLocaleDateString('id-ID',{weekday:'short'})));
+k.append(el('b',p?p.nama:e.nama),el('small',namaK(e.siapa)));
+b.append(t,k);return b});
+const kosong=jadwal.some(e=>e.tgl===pilih)?[]:[el('p','Tidak ada latihan di tanggal ini.')];
+if(kosong.length)kosong[0].className='kosong-hari';
+const judul=el('h3','Agenda mendatang');
+$('agenda').replaceChildren(...kosong,judul,opsi,...(isi.length?isi:[el('small','Belum ada jadwal di rentang ini.')]))}
 const kal0=kal;
 kal=()=>{kal0();agenda()};
