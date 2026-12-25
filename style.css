@@ -153,3 +153,9 @@ main:has(#kal:not([hidden])){max-width:900px}
 .ket2{display:flex;flex-direction:column;gap:2px}
 .ket2 b{font-size:1.15rem}
 #fj summary{border:2px solid var(--go)}
+/* Satu merah untuk tombol, kontras lebih baik */
+:root{--go:#d6004b}
+.main.neon{background:var(--go);border-color:var(--go)}
+
+/* Tombol "Buat latihan baru" ikut mode gelap */
+#baru:not(.kosong){background:var(--card);color:var(--ink);border-color:var(--line)}
