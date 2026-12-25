@@ -1,6 +1,6 @@
 # Peta Jalan Aplikasi Tabata
 
-Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: grafik tren latihan.
+Status per 25 Desember 2026: audit UI/UX berjalan.
 
 ## Sudah selesai
 
@@ -17,6 +17,7 @@ Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: grafik tr
 - [x] Status sesi: tepat, digeser, sebagian, terlewat
 - [x] Penilaian kesulitan 1–5 dan catatan
 - [x] Rekap bulanan per kelompok
+- [x] Agenda mendatang: besok, 3 hari, 7 hari
 
 ### Data
 - [x] Cadangkan data (sudah dites)
@@ -26,16 +27,22 @@ Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: grafik tr
 - [x] Nama Latihub dan slogan “Atur, latih, pantau.”
 
 ### PWA
-- [x] Mode PWA: manifest dan ikon (terpasang di HP)
-- [x] Mode PWA: bisa dibuka tanpa internet (sudah dites)
+- [x] Manifest dan ikon (terpasang di HP)
+- [x] Bisa dibuka tanpa internet (sudah dites)
+
+### UI/UX
+- [x] Perapian jarak halaman utama
+- [x] Halaman utama adaptif di layar lebar
+- [x] Kalender dua kolom di layar lebar
 
 ## Belum selesai
-## Belum selesai
-- [ ] Audit dan perapian UI/UX  <- BERIKUTNYA
+- [ ] Perbaiki pesan saat berhenti latihan  <- BERIKUTNYA
+- [ ] Samakan warna merah dan perbaiki kontras
+- [ ] Tombol "Buat latihan baru" di mode gelap
 - [ ] Grafik tren latihan
 - [ ] Saran penyesuaian latihan
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
 ## Catatan terakhir
-- Terakhir: Latihub berhasil dibuka dalam mode pesawat.
+- Terakhir: agenda mendatang tampil di tab Kalender.
 - File: index.html, style.css, app.js, kalender.js (dimuat setelah app.js), manifest.json, icon-192.png, icon-512.png, sw.js, ROADMAP.md
