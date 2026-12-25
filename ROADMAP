@@ -30,7 +30,9 @@ Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: grafik tr
 - [x] Mode PWA: bisa dibuka tanpa internet (sudah dites)
 
 ## Belum selesai
-- [ ] Grafik tren latihan  <- BERIKUTNYA
+## Belum selesai
+- [ ] Audit dan perapian UI/UX  <- BERIKUTNYA
+- [ ] Grafik tren latihan
 - [ ] Saran penyesuaian latihan
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
