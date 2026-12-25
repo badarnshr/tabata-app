@@ -63,3 +63,18 @@ $('ya').onclick=keluar;
 const tutupNilai=()=>{$('nilai').hidden=true;catat=aktif=null;if(!$('kal').hidden)kal()};
 $('skala').append(...['Sangat ringan','Ringan','Sedang','Berat','Hampir tidak sanggup'].map((t,k)=>el('button',`${k+1} · ${t}`,()=>{catat.skala=k+1;catat.catatan=$('catatan').value.trim();simpanJ();tutupNilai()})));
 $('nanti').onclick=tutupNilai;
+/* Agenda mendatang */
+let rentang=3;
+$('isihari').insertAdjacentHTML('afterend','<div id="agenda"></div>');
+function agenda(){
+const batas=new Date();batas.setDate(batas.getDate()+rentang);
+const hari=iso(new Date()),akhir=iso(batas);
+const a=jadwal.filter(e=>!e.status&&e.tgl>hari&&e.tgl<=akhir).sort((x,y)=>x.tgl.localeCompare(y.tgl));
+const opsi=el('div','');opsi.className='opsi';
+[[1,'Besok'],[3,'3 hari'],[7,'7 hari']].forEach(([n,t])=>{const b=el('button',t,()=>{rentang=n;agenda()});b.className=n===rentang?'on':'';b.setAttribute('aria-pressed',n===rentang);opsi.append(b)});
+const isi=a.map(e=>{const p=profil.find(x=>x.id===e.pid),tgl=new Date(e.tgl+'T00:00');
+const b=el('button','',()=>{pilih=e.tgl;bln=new Date(tgl.getFullYear(),tgl.getMonth(),1);hariPilih.clear();hariPilih.add(tgl.getDay());kal()});
+b.append(el('b',p?p.nama:e.nama),el('small',tgl.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})+' · '+namaK(e.siapa)));return b});
+$('agenda').replaceChildren(el('p','Agenda mendatang'),opsi,...(isi.length?isi:[el('small','Belum ada jadwal.')]))}
+const kal0=kal;
+kal=()=>{kal0();agenda()};
