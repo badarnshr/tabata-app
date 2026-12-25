@@ -183,3 +183,10 @@ main,main:has(#daftar:not([hidden])),main:has(#kal:not([hidden])){max-width:1040
 #daftar:not([hidden]),#kal:not([hidden]){animation:masuk .25s ease-out}
 @keyframes masuk{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#daftar:not([hidden]),#kal:not([hidden]){animation:none}}
+/* Grafik tren */
+#tren{margin-top:16px}
+#tren h3{font:800 1.6rem/1 'Barlow Condensed',sans-serif;margin:0 0 12px}
+.batang{display:flex;gap:6px;align-items:flex-end}
+.batang div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.batang i{width:100%;min-height:3px;border-radius:6px;background:var(--go)}
+.batang small{font-size:.75rem}
