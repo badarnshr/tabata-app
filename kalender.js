@@ -99,3 +99,20 @@ const selesai1=selesai;
 selesai=()=>{selesai1();if(tenang.matches)return;
 $('angka').animate([{scale:0,opacity:0},{scale:1.3,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:600,easing:'ease-out'});
 ['fase','hitung','next','total'].forEach((id,n)=>$(id).animate([{translate:'0 16px',opacity:0},{translate:'0 0',opacity:1}],{duration:400,delay:200+n*120,fill:'backwards'}))};
+/* Grafik tren mingguan */
+let trenK='saya';
+$('rekap').insertAdjacentHTML('afterend','<div id="tren" class="card"></div>');
+function tren(){
+if(!kel.some(k=>k.id===trenK))trenK='saya';
+const senin=new Date();senin.setDate(senin.getDate()-(senin.getDay()+6)%7);
+const data=[...Array(8)].map((_,k)=>{const a=new Date(senin);a.setDate(a.getDate()-7*(7-k));const z=new Date(a);z.setDate(z.getDate()+6);
+const n=jadwal.filter(e=>e.siapa===trenK&&e.status&&e.tgl>=iso(a)&&e.tgl<=iso(z)).length;
+return{n,label:a.getDate()+'/'+(a.getMonth()+1)}});
+const max=Math.max(1,...data.map(d=>d.n));
+const pilihK=el('select','');pilihK.setAttribute('aria-label','Kelompok pada grafik');
+kel.forEach(k=>{const o=el('option',k.nama);o.value=k.id;pilihK.append(o)});pilihK.value=trenK;pilihK.onchange=()=>{trenK=pilihK.value;tren()};
+const batang=el('div','');batang.className='batang';
+data.forEach(d=>{const c=el('div',''),i=el('i','');i.style.height=d.n/max*90+'px';c.setAttribute('role','img');c.setAttribute('aria-label',`Minggu mulai ${d.label}: ${d.n} sesi`);c.append(el('b',d.n),i,el('small',d.label));batang.append(c)});
+$('tren').replaceChildren(el('h3','Sesi per minggu'),...(kel.length>1?[pilihK]:[]),batang)}
+const kalT=kal;
+kal=()=>{kalT();tren()};
