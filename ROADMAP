@@ -1,6 +1,6 @@
 # Peta Jalan Aplikasi Tabata
 
-Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: PWA.
+Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: bisa dibuka tanpa internet.
 
 ## Sudah selesai
 
@@ -22,16 +22,18 @@ Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: PWA.
 - [x] Cadangkan data (sudah dites)
 - [x] Pulihkan data (sudah dites)
 
+### Identitas
+- [x] Nama Latihub dan slogan “Atur, latih, pantau.”
+
+### PWA
+- [x] Mode PWA: manifest dan ikon (terpasang di HP)
+
 ## Belum selesai
-- [ ] Mode PWA: manifest dan ikon  <- BERIKUTNYA
-- [ ] Mode PWA: bisa dibuka tanpa internet (service worker)
+- [ ] Mode PWA: bisa dibuka tanpa internet (service worker)  <- BERIKUTNYA
 - [ ] Grafik tren latihan
 - [ ] Saran penyesuaian latihan
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
-## Belum diputuskan
-- Nama baru aplikasi (usulan: Ritme Latih)
-
 ## Catatan terakhir
-- Terakhir: Cadangkan dan Pulihkan data berhasil dites.
-- File: index.html, style.css, app.js, kalender.js (dimuat setelah app.js), ROADMAP.md
+- Terakhir: aplikasi berhasil diinstal di HP Android.
+- File: index.html, style.css, app.js, kalender.js (dimuat setelah app.js), manifest.json, icon-192.png, icon-512.png, ROADMAP.md
