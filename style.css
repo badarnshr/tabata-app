@@ -163,3 +163,10 @@ main:has(#kal:not([hidden])){max-width:900px}
 #daftar h1,.time,#angka{font-family:'Saira Condensed','Barlow Condensed',sans-serif;font-style:italic;font-weight:800;letter-spacing:.04em}
 #daftar h1{font-size:3.2rem}
 .time{font-size:1.9rem}
+/* Ubin kemenangan */
+#grid .menang{background:var(--w);border-color:var(--w);color:#101216}
+#grid .menang.pilih{border-color:var(--ink)}
+#grid .menang i{box-shadow:0 0 0 1.5px #101216}
+#grid .pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#grid .pop{animation:none}}
