@@ -99,8 +99,3 @@ const selesai1=selesai;
 selesai=()=>{selesai1();if(tenang.matches)return;
 $('angka').animate([{scale:0,opacity:0},{scale:1.3,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:600,easing:'ease-out'});
 ['fase','hitung','next','total'].forEach((id,n)=>$(id).animate([{translate:'0 16px',opacity:0},{translate:'0 0',opacity:1}],{duration:400,delay:200+n*120,fill:'backwards'}))};
-
-const selesai1=selesai;
-selesai=()=>{selesai1();if(tenang.matches)return;
-$('angka').animate([{scale:0,opacity:0},{scale:1.3,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:600,easing:'ease-out'});
-['fase','hitung','next','total'].forEach((id,n)=>$(id).animate([{translate:'0 16px',opacity:0},{translate:'0 0',opacity:1}],{duration:400,delay:200+n*120,fill:'backwards'}))};
