@@ -93,14 +93,12 @@ $('grid').querySelectorAll('button').forEach(b=>{const t=bulan+'-'+String(parseI
 const a=jadwal.filter(e=>e.tgl===t),s=['tepat','digeser','sebagian'].find(x=>a.some(e=>status(e)===x));
 if(!s)return;b.classList.add('menang');b.style.setProperty('--w',WARNA[s]);
 if(!$('kal').hidden&&!sudahPop.has(t)){sudahPop.add(t);b.classList.add('pop')}})};
-/* Animasi timer */
+/* Animasi layar selesai */
 const tenang=matchMedia('(prefers-reduced-motion:reduce)');
-let detikDenyut=0;
-const tick0=tick;
-tick=()=>{tick0();if(i>=q.length)return;
-const s=Math.ceil((end-Date.now())/1000);
-if(s>3){detikDenyut=0;return}
-if(s>0&&s!==detikDenyut&&!tenang.matches){detikDenyut=s;document.querySelector('#run .ring').animate([{scale:1},{scale:1.07},{scale:1}],{duration:400,easing:'ease-out'})}};
+const selesai1=selesai;
+selesai=()=>{selesai1();if(tenang.matches)return;
+$('angka').animate([{scale:0,opacity:0},{scale:1.3,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:600,easing:'ease-out'});
+['fase','hitung','next','total'].forEach((id,n)=>$(id).animate([{translate:'0 16px',opacity:0},{translate:'0 0',opacity:1}],{duration:400,delay:200+n*120,fill:'backwards'}))};
 
 const selesai1=selesai;
 selesai=()=>{selesai1();if(tenang.matches)return;
