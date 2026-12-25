@@ -1,6 +1,6 @@
 # Peta Jalan Aplikasi Tabata
 
-Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: bisa dibuka tanpa internet.
+Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: grafik tren latihan.
 
 ## Sudah selesai
 
@@ -27,13 +27,13 @@ Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: bisa dibu
 
 ### PWA
 - [x] Mode PWA: manifest dan ikon (terpasang di HP)
+- [x] Mode PWA: bisa dibuka tanpa internet (sudah dites)
 
 ## Belum selesai
-- [ ] Mode PWA: bisa dibuka tanpa internet (service worker)  <- BERIKUTNYA
-- [ ] Grafik tren latihan
+- [ ] Grafik tren latihan  <- BERIKUTNYA
 - [ ] Saran penyesuaian latihan
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
 ## Catatan terakhir
-- Terakhir: aplikasi berhasil diinstal di HP Android.
-- File: index.html, style.css, app.js, kalender.js (dimuat setelah app.js), manifest.json, icon-192.png, icon-512.png, ROADMAP.md
+- Terakhir: Latihub berhasil dibuka dalam mode pesawat.
+- File: index.html, style.css, app.js, kalender.js (dimuat setelah app.js), manifest.json, icon-192.png, icon-512.png, sw.js, ROADMAP.md
