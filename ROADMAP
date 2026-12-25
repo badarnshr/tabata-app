@@ -43,8 +43,8 @@ Status per 25 Desember 2026: audit UI/UX selesai, berikutnya grafik tren.
 - [x] Perbaiki pesan saat berhenti latihan
 - [x] Samakan warna merah dan perbaiki kontras
 - [x] Tombol "Buat latihan baru" di mode gelap
-- [ ] Grafik tren latihan  <- BERIKUTNYA
-- [ ] Saran penyesuaian latihan
+- [x] Grafik tren latihan (sesi per minggu, warna beda per bulan)
+- [ ] Saran penyesuaian latihan  <- BERIKUTNYA
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
 ## Catatan terakhir
