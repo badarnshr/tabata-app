@@ -1,6 +1,6 @@
 # Peta Jalan Aplikasi Tabata
 
-Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: keamanan data, lalu PWA.
+Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: PWA.
 
 ## Sudah selesai
 
@@ -20,10 +20,10 @@ Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: keamanan 
 
 ### Data
 - [x] Cadangkan data (sudah dites)
+- [x] Pulihkan data (sudah dites)
 
 ## Belum selesai
-- [ ] Pulihkan data  <- BERIKUTNYA
-- [ ] Mode PWA: manifest dan ikon
+- [ ] Mode PWA: manifest dan ikon  <- BERIKUTNYA
 - [ ] Mode PWA: bisa dibuka tanpa internet (service worker)
 - [ ] Grafik tren latihan
 - [ ] Saran penyesuaian latihan
@@ -33,5 +33,5 @@ Status per 25 Desember 2026: fitur inti sudah ada di kode. Berikutnya: keamanan 
 - Nama baru aplikasi (usulan: Ritme Latih)
 
 ## Catatan terakhir
-- Terakhir: tombol Cadangkan data berhasil dites.
+- Terakhir: Cadangkan dan Pulihkan data berhasil dites.
 - File: index.html, style.css, app.js, kalender.js (dimuat setelah app.js), ROADMAP.md
