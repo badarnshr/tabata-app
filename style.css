@@ -102,3 +102,13 @@ select,#catatan{font:inherit;color:inherit;background:var(--card);border:1px sol
 #isihari{margin-bottom:28px}
 #nilai{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 40px}
 #nilai>div{max-width:420px;margin:auto}#nilai button{width:100%;margin-bottom:8px}
+/* Perapian jarak: halaman utama */
+#daftar h1{margin-bottom:4px}
+#daftar h1+p{margin:0 0 24px}
+#legenda{margin:0 0 12px}
+.card .strip{margin:8px 0 10px}
+#list .card small+div{margin-top:4px;color:var(--mut)}
+#list .acts{margin-top:16px}
+#daftar .row:has(#cadang){margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+#daftar .row:has(#pulih){margin-top:8px}
+#daftar p:has(#info){margin-top:8px;text-align:center}
