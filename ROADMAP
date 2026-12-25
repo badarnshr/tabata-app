@@ -36,10 +36,10 @@ Status per 25 Desember 2026: audit UI/UX berjalan.
 - [x] Kalender dua kolom di layar lebar
 
 ## Belum selesai
-- [ ] Perbaiki pesan saat berhenti latihan  <- BERIKUTNYA
-- [ ] Samakan warna merah dan perbaiki kontras
-- [ ] Tombol "Buat latihan baru" di mode gelap
-- [ ] Grafik tren latihan
+- [x] Perbaiki pesan saat berhenti latihan
+- [x] Samakan warna merah dan perbaiki kontras
+- [x] Tombol "Buat latihan baru" di mode gelap
+- [ ] Grafik tren latihan  <- BERIKUTNYA
 - [ ] Saran penyesuaian latihan
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
