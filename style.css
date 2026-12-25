@@ -159,3 +159,7 @@ main:has(#kal:not([hidden])){max-width:900px}
 
 /* Tombol "Buat latihan baru" ikut mode gelap */
 #baru:not(.kosong){background:var(--card);color:var(--ink);border-color:var(--line)}
+/* Font Melaju: nama aplikasi dan angka durasi */
+#daftar h1,.time,#angka{font-family:'Saira Condensed','Barlow Condensed',sans-serif;font-style:italic;font-weight:800;letter-spacing:.04em}
+#daftar h1{font-size:3.2rem}
+.time{font-size:1.9rem}
