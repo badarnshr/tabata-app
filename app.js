@@ -76,3 +76,28 @@ $('cadang').onclick=async()=>{
     $('info').textContent='Salin semua teks di kotak, lalu simpan di Catatan atau WhatsApp.';
   }
 };
+$('pulih').onclick=()=>{$('areapulih').hidden=false;$('masuk').focus()};
+$('batalpulih').onclick=()=>{$('areapulih').hidden=true;$('masuk').value=''};
+$('yapulih').onclick=()=>{
+  const kunci=['tabata','tabata-jadwal','tabata-kelompok','tabata-bisu'];
+  let data;
+  try{
+    data=JSON.parse($('masuk').value.trim());
+    if(!Array.isArray(JSON.parse(data.tabata)))throw 0;
+    ['tabata-jadwal','tabata-kelompok'].forEach(k=>{
+      if(data[k]&&!Array.isArray(JSON.parse(data[k])))throw 0;
+    });
+  }catch(e){
+    $('info').textContent='Teks cadangan tidak cocok. Pastikan tersalin utuh.';
+    return;
+  }
+  try{
+    kunci.forEach(k=>{
+      if(typeof data[k]==='string')localStorage.setItem(k,data[k]);
+      else localStorage.removeItem(k);
+    });
+    location.reload();
+  }catch(e){
+    $('info').textContent='Browser menolak menyimpan data.';
+  }
+};
