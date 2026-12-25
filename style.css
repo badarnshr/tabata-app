@@ -123,3 +123,19 @@ main:has(#daftar:not([hidden])){max-width:1040px}
 #hasil{display:block}
 #hasil[hidden]{display:none}
 }
+/* Kalender */
+#ket{margin:0 0 20px;font-size:.9rem;color:var(--mut)}
+#hari{margin:28px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+#isihari{margin-bottom:16px}
+#fj summary{cursor:pointer;font-weight:600;text-align:center;border:1px solid var(--line);border-radius:99px;padding:14px;list-style:none}
+#fj summary::-webkit-details-marker{display:none}
+#fj .lb{margin:16px 0 6px;font-weight:600}
+#fj select{margin:0}
+#fj .tambahk{margin:8px 0 0}
+#khapus:not(:empty){margin-top:8px}
+#hr{margin:0}
+@media(min-width:760px){
+main:has(#kal:not([hidden])){max-width:900px}
+#kal:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+#hari{margin-top:0;padding-top:0;border:0}
+}
