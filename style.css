@@ -140,9 +140,16 @@ main:has(#kal:not([hidden])){max-width:900px}
 #hari{margin-top:0;padding-top:0;border:0}
 }
 /* Agenda mendatang */
-#agenda{margin-bottom:24px}
-#agenda p{margin:0 0 8px;font-weight:600}
-.opsi{display:flex;gap:6px;margin-bottom:8px}
-.opsi button{flex:1;padding:8px}
+#agenda{margin-bottom:32px}
+.kosong-hari{margin:0;color:var(--mut)}
+#agenda h3{font:800 1.6rem/1 'Barlow Condensed',sans-serif;margin:32px 0 12px}
+.opsi{display:flex;gap:4px;padding:4px;margin-bottom:12px;background:var(--card);border-radius:99px}
+.opsi button{flex:1;padding:8px;border:0;color:var(--mut)}
 .opsi .on{background:var(--ink);color:var(--bg)}
-#agenda>button{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin-top:6px;padding:10px 16px;border-radius:14px;text-align:left}
+#agenda .item{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:8px;padding:10px;border:0;border-radius:18px;background:var(--card);text-align:left}
+.tgl{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px 0;border-radius:12px;background:var(--go);color:#fff}
+.tgl strong{font:800 1.7rem/1 'Barlow Condensed',sans-serif}
+.tgl span{font-size:.8rem}
+.ket2{display:flex;flex-direction:column;gap:2px}
+.ket2 b{font-size:1.15rem}
+#fj summary{border:2px solid var(--go)}
