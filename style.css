@@ -190,3 +190,5 @@ main,main:has(#daftar:not([hidden])),main:has(#kal:not([hidden])){max-width:1040
 .batang div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
 .batang i{width:100%;min-height:3px;border-radius:6px;background:var(--go)}
 .batang small{font-size:.75rem}
+.batang .lama i{background:var(--mut);opacity:.5}
+.batang .lama b{color:var(--mut)}
