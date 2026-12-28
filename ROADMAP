@@ -15,7 +15,7 @@ Status per 27 Desember 2026: audit UI/UX dan grafik tren selesai, berikutnya sar
 ### Kalender dan evaluasi
 - [x] Kalender dengan hari latihan bebas, program 1–12 minggu (form kosong & reset saat ganti tanggal)
 - [x] Penanda visual tanggal hari ini di Kalender
-- [x] Kartu sesi ringkas & dikelompokkan (per kelompok, status, dan jadwal/spontan): nama kelompok polos di luar kartu, status di dalam kartu, daftar latihan tunggal tanpa duplikasi, tombol mulai mini di depan, detail & hapus di bawah nama latihan saat dibuka
+- [x] Kartu sesi ringkas & dikelompokkan (per kelompok, status, dan jadwal/spontan): nama kelompok polos di luar kartu, status di dalam kartu, daftar latihan tunggal tanpa duplikasi, tombol mulai mini di depan, detail (termasuk nama gerakan) & hapus di bawah nama latihan saat dibuka
 - [x] Hapus jadwal satuan atau sekaligus dengan jadwal berikutnya dalam seri
 - [x] Profil kelompok (Saya, Atlet A, dan seterusnya)
 - [x] Status sesi terjadwal: tepat, disusulkan (simpan tanggal dikerjakan), sebagian, terlewat; sesi spontan: selesai / sebagian
@@ -45,11 +45,12 @@ Status per 27 Desember 2026: audit UI/UX dan grafik tren selesai, berikutnya sar
 - [x] Transisi tab halus dan posisinya tetap
 - [x] Samakan warna merah dan perbaiki kontras
 - [x] Tombol "Buat latihan baru" di mode gelap
+- [x] Pengaturan tema tampilan (Terang, Gelap, Sesuai perangkat)
 
 ## Belum selesai
 - [ ] Saran penyesuaian latihan  <- BERIKUTNYA
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
 ## Catatan terakhir
-- Terakhir: penyempurnaan kartu sesi kalender (nama kelompok polos di luar kartu, status di dalam kartu, tanpa duplikasi daftar) dan pemisahan label status `selesai` untuk sesi spontan + info `+N spontan` di rekap.
+- Terakhir: tampilkan nama gerakan di detail kartu sesi kalender dan tambahkan pengaturan tema (Terang, Gelap, Sesuai perangkat) beserta penyimpanan di cadangkan/pulihkan data.
 - File: `index.html`, `style.css`, `app.js`, `kalender.js` (dimuat setelah `app.js`), `manifest.json`, `icon-192.png`, `icon-512.png`, `sw.js`, `ROADMAP`, `catatan-proyek.txt`.

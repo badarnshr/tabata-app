@@ -57,10 +57,32 @@ $('ya').onclick=keluar;
 $('bisu').onclick=()=>{senyap=!senyap;try{localStorage.setItem('tabata-bisu',senyap?'1':'0')}catch(e){}labelBisu()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('run').hidden)awake()});
 render();
+const temaMedia=matchMedia('(prefers-color-scheme:dark)');
+let tema='sistem';
+try{const t=localStorage.getItem('tabata-tema');if(t==='terang'||t==='gelap'||t==='sistem')tema=t}catch(e){}
+function terapkanTema(t){
+  tema=t==='terang'||t==='gelap'?t:'sistem';
+  if(tema==='terang')document.documentElement.dataset.theme='light';
+  else if(tema==='gelap')document.documentElement.dataset.theme='dark';
+  else delete document.documentElement.dataset.theme;
+  const gelap=tema==='gelap'||(tema==='sistem'&&temaMedia.matches);
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=gelap?'#111216':'#f3f1ec';
+  document.querySelectorAll('#tema button').forEach(b=>{
+    const aktif=b.dataset.tema===tema;
+    b.classList.toggle('on',aktif);
+    b.setAttribute('aria-pressed',String(aktif));
+  });
+}
+terapkanTema(tema);
+temaMedia.addEventListener?.('change',()=>{if(tema==='sistem')terapkanTema('sistem')});
+document.querySelectorAll('#tema button').forEach(b=>{
+  b.onclick=()=>{try{localStorage.setItem('tabata-tema',b.dataset.tema)}catch(e){}terapkanTema(b.dataset.tema)};
+});
 $('cadang').onclick=async()=>{
   const data={};
   try{
-    ['tabata','tabata-jadwal','tabata-kelompok','tabata-bisu'].forEach(k=>data[k]=localStorage.getItem(k));
+    ['tabata','tabata-jadwal','tabata-kelompok','tabata-bisu','tabata-tema'].forEach(k=>data[k]=localStorage.getItem(k));
   }catch(e){
     $('info').textContent='Data tidak bisa dibaca dari browser ini.';
     return;
@@ -79,7 +101,7 @@ $('cadang').onclick=async()=>{
 $('pulih').onclick=()=>{$('areapulih').hidden=false;$('masuk').focus()};
 $('batalpulih').onclick=()=>{$('areapulih').hidden=true;$('masuk').value=''};
 $('yapulih').onclick=()=>{
-  const kunci=['tabata','tabata-jadwal','tabata-kelompok','tabata-bisu'];
+  const kunci=['tabata','tabata-jadwal','tabata-kelompok','tabata-bisu','tabata-tema'];
   let data;
   try{
     data=JSON.parse($('masuk').value.trim());
@@ -91,6 +113,7 @@ $('yapulih').onclick=()=>{
       }
     });
     if(data['tabata-bisu']!==null&&data['tabata-bisu']!==undefined&&data['tabata-bisu']!=='0'&&data['tabata-bisu']!=='1')throw 0;
+    if(data['tabata-tema']!==null&&data['tabata-tema']!==undefined&&!['terang','gelap','sistem'].includes(data['tabata-tema']))throw 0;
   }catch(e){
     $('info').textContent='Teks cadangan tidak cocok. Pastikan tersalin utuh.';
     return;

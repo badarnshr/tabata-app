@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#f3f1ec">
+<script>try{const t=localStorage.getItem('tabata-tema');if(t==='terang')document.documentElement.dataset.theme='light';else if(t==='gelap')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="claude:search" content="Latihub, aplikasi menu latihan dan timer interval (Tabata, HIIT). Simpan latihan, jalankan dengan warna fase dan bunyi penanda, jadwalkan di kalender, dan catat evaluasinya per kelompok.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
@@ -20,6 +21,7 @@
 <div id="legenda"><span><i style="background:var(--c0)"></i>Persiapan</span><span><i style="background:var(--c1)"></i>Latihan</span><span><i style="background:var(--c2)"></i>Istirahat</span><span><i style="background:var(--c3)"></i>Istirahat set</span></div>
 <div id="list"></div>
 <div class="row"><button id="baru">Buat latihan baru</button></div>
+<div id="pengaturan-tema"><small>Tema</small><div id="tema" class="opsi" role="group" aria-label="Tema tampilan"><button type="button" data-tema="terang">Terang</button><button type="button" data-tema="gelap">Gelap</button><button type="button" data-tema="sistem">Sesuai perangkat</button></div></div>
 <div class="row"><button id="cadang">Cadangkan data</button></div>
 <textarea id="hasil" rows="6" readonly hidden aria-label="Teks cadangan"></textarea>
 <div class="row"><button id="pulih">Pulihkan data</button></div>
