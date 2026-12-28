@@ -4,9 +4,9 @@ let profil=[{nama:'Tabata klasik',siap:10,kerja:20,rehat:10,ronde:8,set:1,antar:
 try{const s=JSON.parse(localStorage.getItem('tabata'));if(Array.isArray(s))profil=s}catch(e){}
 function save(){try{localStorage.setItem('tabata',JSON.stringify(profil))}catch(e){$('info').textContent='Browser menolak menyimpan. Latihan hilang jika halaman ditutup.'}}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function fase(p){const a=[];if(p.siap)a.push(['Bersiap',p.siap,'#ffea00','']);
-for(let s=1;s<=p.set;s++){for(let r=1;r<=p.ronde;r++){const t=`Ronde ${r}/${p.ronde}, set ${s}/${p.set}`;a.push(['Latihan',p.kerja,'#ff073a',t,p.gerak&&p.gerak.length?p.gerak[(r-1)%p.gerak.length]:'']);if(p.rehat&&r<p.ronde)a.push(['Istirahat',p.rehat,'#39ff14',t])}
-if(s<p.set&&p.antar)a.push(['Istirahat set',p.antar,'#00e5ff',`Set ${s} selesai`])}return a}
+function fase(p){const a=[];if(p.siap)a.push(['Bersiap',p.siap,'var(--t0)','']);
+for(let s=1;s<=p.set;s++){for(let r=1;r<=p.ronde;r++){const t=`Ronde ${r}/${p.ronde}, set ${s}/${p.set}`;a.push(['Latihan',p.kerja,'var(--t1)',t,p.gerak&&p.gerak.length?p.gerak[(r-1)%p.gerak.length]:'']);if(p.rehat&&r<p.ronde)a.push(['Istirahat',p.rehat,'var(--t2)',t])}
+if(s<p.set&&p.antar)a.push(['Istirahat set',p.antar,'var(--t3)',`Set ${s} selesai`])}return a}
 function el(tag,text,fn){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;return e}
 function ikon(b,d,nama){b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="${d}"/></svg>`;b.title=nama;b.setAttribute('aria-label',nama)}
 function render(){$('list').replaceChildren(...profil.map((p,i)=>{const f=fase(p),d=el('div',''),top=el('div',''),strip=el('div',''),acts=el('div','');d.className='card';top.className='top';strip.className='strip';acts.className='acts';
