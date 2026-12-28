@@ -13,9 +13,11 @@ Status per 27 Desember 2026: audit UI/UX dan grafik tren selesai, berikutnya sar
 - [x] Perbaiki pesan saat berhenti latihan
 
 ### Kalender dan evaluasi
-- [x] Kalender dengan hari latihan bebas, program 1–12 minggu
+- [x] Kalender dengan hari latihan bebas, program 1–12 minggu (form kosong & reset saat ganti tanggal)
+- [x] Penanda visual tanggal hari ini di Kalender
+- [x] Hapus jadwal satuan atau sekaligus dengan jadwal berikutnya dalam seri
 - [x] Profil kelompok (Saya, Atlet A, dan seterusnya)
-- [x] Status sesi: tepat, digeser, sebagian, terlewat
+- [x] Status sesi: tepat, disusulkan (simpan tanggal dikerjakan), sebagian, terlewat
 - [x] Penilaian kesulitan 1–5 dan catatan
 - [x] Rekap bulanan per kelompok
 - [x] Agenda mendatang: besok, 3 hari, 7 hari

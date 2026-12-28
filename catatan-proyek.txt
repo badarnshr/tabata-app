@@ -5,13 +5,13 @@ Catatan proyek: Latihub / Timer Tabata (per 27 Desember 2026)
 3. Latihan: buat, ubah, hapus (dengan konfirmasi); atur persiapan, latihan, istirahat, ronde, set, istirahat antar set, dan nama gerakan.
 4. Timer: warna neon per fase, hitung mundur, peluit (1x mulai latihan, 2x selesai), jeda, lewati, bisu, konfirmasi berhenti, animasi layar selesai, Wake Lock, dan Fullscreen.
 5. Tampilan lapangan: mendatar dan tegak, tombol tetap di bawah, mode terang/gelap otomatis. Nama gerakan dominan saat latihan, nama fase dominan saat istirahat, dengan label “Selanjutnya” dan “Setelah ini”.
-6. Kalender: pilih tanggal dan hari latihan bebas, program 1–12 minggu, agenda mendatang (besok / 3 hari / 7 hari), ubin kemenangan dengan animasi pop, dan grafik tren 8 minggu per kelompok.
+6. Kalender: pilih tanggal dan hari latihan bebas, program 1–12 minggu (form kosong & reset saat ganti tanggal), penanda hari ini, hapus satuan atau seri berikutnya, agenda mendatang (besok / 3 hari / 7 hari), ubin kemenangan dengan animasi pop, dan grafik tren 8 minggu per kelompok (dihitung dari tanggal aktual dikerjakan).
 7. Profil (kelompok): Saya, Atlet A, Atlet B, dan seterusnya.
-8. Evaluasi: skala 1–5 plus catatan; status tepat, digeser (susulan sampai 7 hari), sebagian, terlewat; rekap bulanan per kelompok.
+8. Evaluasi: skala 1–5 plus catatan; status tepat, disusulkan (susulan sampai 7 hari, tetap di tanggal rencana dengan `tglSelesai`), sebagian, terlewat; rekap bulanan per kelompok.
 9. Data & PWA: cadangkan/pulihkan data via teks JSON, manifest + ikon (192/512), Service Worker network-first (cache `latihub-v1`) agar bisa dibuka offline.
 10. File: index.html, style.css, app.js (latihan, timer, cadang/pulih), kalender.js (jadwal, evaluasi, agenda, ubin kemenangan, grafik tren; dimuat setelah app.js), manifest.json, icon-192.png, icon-512.png, sw.js, ROADMAP, catatan-proyek.txt.
 11. Data latihan: profil = daftar latihan {id, nama, siap, kerja, rehat, ronde, set, antar, gerak}. Ini bukan kelompok.
-12. Data kalender: jadwal = {id, tgl, pid, nama, siapa, status, skala, catatan, ekstra}; kel = kelompok {id, nama}.
+12. Data kalender: jadwal = {id, seri, tgl, tglSelesai, pid, nama, siapa, status, skala, catatan, ekstra}; kel = kelompok {id, nama}.
 13. Variabel timer: q (daftar fase), i (fase aktif), end, sisa (saat jeda), senyap.
 14. Fungsi utama: fase, render, edit, baca, save, mulai, tick, selesai, keluar, bip, pluit (app.js); kal, agenda, tren, rekam (kalender.js, yang juga membungkus mulai, selesai, keluar, simpan.onclick, ya.onclick).
 15. localStorage: tabata, tabata-jadwal, tabata-kelompok, tabata-bisu. Data hanya ada di perangkat itu.

@@ -192,3 +192,13 @@ main,main:has(#daftar:not([hidden])),main:has(#kal:not([hidden])){max-width:1040
 .batang small{font-size:.75rem}
 .batang .lama i{background:var(--mut);opacity:.5}
 .batang .lama b{color:var(--mut)}
+/* Penanda hari ini, tanggal form, dan hapus satuan */
+#grid .hari-ini{position:relative;border:2px solid var(--go);color:var(--go);font-weight:800}
+#grid .hari-ini::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:99px;background:var(--go)}
+#grid .hari-ini.pilih{border-color:var(--ink);box-shadow:0 0 0 2px var(--go)}
+#grid .hari-ini.menang{border-color:var(--go);color:#101216}
+#grid .hari-ini.menang::after{background:#101216}
+#grid .hari-ini.menang.pilih{border-color:var(--ink);box-shadow:0 0 0 2px var(--go)}
+.tgl-form{margin:12px 0 -4px;font-size:.9rem;font-weight:600;color:var(--go)}
+.tgl-selesai{margin-top:8px;font-size:.9rem;font-weight:600;color:var(--c3)}
+.hapus-satu{border-color:#c9546a}
