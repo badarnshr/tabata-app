@@ -5,7 +5,7 @@ Catatan proyek: Latihub / Timer Tabata (per 27 Desember 2026)
 3. Latihan: buat, ubah, hapus (dengan konfirmasi); atur persiapan, latihan, istirahat, ronde, set, istirahat antar set, dan nama gerakan.
 4. Timer: warna neon per fase, hitung mundur, peluit (1x mulai latihan, 2x selesai), jeda, lewati, bisu, konfirmasi berhenti, animasi layar selesai, Wake Lock, dan Fullscreen.
 5. Tampilan lapangan: mendatar dan tegak, tombol tetap di bawah, mode terang/gelap otomatis. Nama gerakan dominan saat latihan, nama fase dominan saat istirahat, dengan label “Selanjutnya” dan “Setelah ini”.
-6. Kalender: pilih tanggal dan hari latihan bebas, program 1–12 minggu (form kosong & reset saat ganti tanggal), penanda hari ini, hapus satuan atau seri berikutnya, agenda mendatang (besok / 3 hari / 7 hari), ubin kemenangan dengan animasi pop, dan grafik tren 8 minggu per kelompok (dihitung dari tanggal aktual dikerjakan).
+6. Kalender: pilih tanggal dan hari latihan bebas, program 1–12 minggu (form kosong & reset saat ganti tanggal), penanda hari ini, kartu sesi ringkas dikelompokkan (per kelompok + status + jadwal/di luar jadwal; tombol mulai mini di depan, detail & hapus saat dibuka), hapus satuan atau seri berikutnya, agenda mendatang (besok / 3 hari / 7 hari), ubin kemenangan dengan animasi pop, dan grafik tren 8 minggu per kelompok (dihitung dari tanggal aktual dikerjakan).
 7. Profil (kelompok): Saya, Atlet A, Atlet B, dan seterusnya.
 8. Evaluasi: skala 1–5 plus catatan; status tepat, disusulkan (susulan sampai 7 hari, tetap di tanggal rencana dengan `tglSelesai`), sebagian, terlewat; rekap bulanan per kelompok.
 9. Data & PWA: cadangkan/pulihkan data via teks JSON, manifest + ikon (192/512), Service Worker network-first (cache `latihub-v1`) agar bisa dibuka offline.

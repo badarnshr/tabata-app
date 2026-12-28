@@ -40,20 +40,29 @@ c.append(el('b',namaK(w)),el('div',`${n('tepat')+n('disusulkan')} dari ${a.lengt
 const teksHari=new Date(pilih+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
 $('hari').textContent=teksHari+(pilih===hariIni?' · Hari ini':'');
 $('tglForm').textContent='Mulai tanggal: '+teksHari;
-$('isihari').replaceChildren(...jadwal.filter(e=>e.tgl===pilih).map(e=>{const st=status(e),p=profil.find(x=>x.id===e.pid),c=el('div',''),kepala=el('div',''),a=el('div',''),lencana=el('span',st),titik=el('i','');
-c.className='card sesi';c.style.borderLeftColor=WARNA[st];kepala.className='kepala';lencana.className='lencana';lencana.style.background=WARNA[st]+'26';titik.style.background=WARNA[st];lencana.prepend(titik);
-kepala.append(el('small',namaK(e.siapa)+(e.ekstra?' · di luar jadwal':'')),lencana);c.append(kepala,el('b',p?p.nama:e.nama));
-if(p)c.append(el('small',`${p.kerja}/${p.rehat} dtk · ${p.ronde} ronde × ${p.set} set · ${mmss(fase(p).reduce((n,x)=>n+x[1],0))}`));
-if(e.tglSelesai&&e.tglSelesai!==e.tgl){const ts=el('div','Dikerjakan '+new Date(e.tglSelesai+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}));ts.className='tgl-selesai';c.append(ts)}
-if(e.skala){const k=el('div','Kesulitan ');k.className='nilaik';k.append(el('strong',e.skala+'/5'));c.append(k)}
-if(e.catatan){const q=el('p','“'+e.catatan+'”');q.className='cat';c.append(q)}
+const grup=[],petaGrup=new Map();
+jadwal.filter(e=>e.tgl===pilih).forEach(e=>{const st=status(e),key=`${e.siapa}|${st}|${e.ekstra?1:0}`;let g=petaGrup.get(key);if(!g){g={siapa:e.siapa,st,ekstra:!!e.ekstra,items:[]};petaGrup.set(key,g);grup.push(g)}g.items.push(e)});
+$('isihari').replaceChildren(...grup.map(g=>{const c=el('details',''),sum=el('summary',''),kepala=el('div',''),lencana=el('span',g.st),titik=el('i',''),panah=el('span','▾'),ringkas=el('div',''),detail=el('div','');
+c.className='card sesi';c.style.borderLeftColor=WARNA[g.st];kepala.className='kepala';lencana.className='lencana';lencana.style.background=WARNA[g.st]+'26';titik.style.background=WARNA[g.st];lencana.prepend(titik);
+panah.className='panah';panah.setAttribute('aria-hidden','true');
+kepala.append(el('small',namaK(g.siapa)+(g.ekstra?' · di luar jadwal':'')),lencana,panah);
+ringkas.className='daftar-ringkas';detail.className='detail-sesi';
+g.items.forEach(e=>{const p=profil.find(x=>x.id===e.pid),judul=p?p.nama:e.nama,br=el('div','');br.className='baris-ringkas';br.append(el('b',judul));
+if(p&&!e.status){const go=el('button','▶');go.type='button';go.className='mini-go';go.title='Mulai '+judul;go.setAttribute('aria-label','Mulai '+judul);go.onclick=ev=>{ev.preventDefault();ev.stopPropagation();mulai(p,e.id)};br.append(go)}
+ringkas.append(br);
+const idt=el('div',''),a=el('div','');idt.className='item-detail';
+if(g.items.length>1)idt.append(el('b',judul));
+if(p)idt.append(el('small',`${p.kerja}/${p.rehat} dtk · ${p.ronde} ronde × ${p.set} set · ${mmss(fase(p).reduce((n,x)=>n+x[1],0))}`));
+if(e.tglSelesai&&e.tglSelesai!==e.tgl){const ts=el('div','Dikerjakan '+new Date(e.tglSelesai+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}));ts.className='tgl-selesai';idt.append(ts)}
+if(e.skala){const k=el('div','Kesulitan ');k.className='nilaik';k.append(el('strong',e.skala+'/5'));idt.append(k)}
+if(e.catatan){const q=el('p','“'+e.catatan+'”');q.className='cat';idt.append(q)}
 a.className='acts';
-const aksi=()=>{a.replaceChildren();if(p&&!e.status){const go=el('button','▶ Mulai',()=>mulai(p,e.id));go.className='main neon';a.append(go)}
-const h=el('button','',()=>{const lanjutan=!e.status?jadwal.filter(x=>x!==e&&!x.status&&x.tgl>e.tgl&&cocokSeri(x,e)):[];
+const aksi=()=>{a.replaceChildren();const h=el('button','',()=>{const lanjutan=!e.status?jadwal.filter(x=>x!==e&&!x.status&&x.tgl>e.tgl&&cocokSeri(x,e)):[];
 const n=el('button','Batal',aksi);
 if(lanjutan.length){const t=el('span',`Hapus jadwal ini? Ada ${lanjutan.length} sesi berikutnya yang belum dijalankan.`),y1=el('button','Hanya tanggal ini',()=>{jadwal=jadwal.filter(x=>x!==e);simpanJ();kal()}),y2=el('button',`Ini & ${lanjutan.length} berikutnya`,()=>{const buang=new Set([e,...lanjutan]);jadwal=jadwal.filter(x=>!buang.has(x));simpanJ();kal()});t.className='tanyah';y1.className='hapus-satu';y2.className='main hapus';a.replaceChildren(t,n,y1,y2)}
 else{const t=el('span','Hapus jadwal ini?'),y=el('button','Ya, hapus',()=>{jadwal=jadwal.filter(x=>x!==e);simpanJ();kal()});t.className='tanyah';y.className='main hapus';a.replaceChildren(t,n,y)}});h.className='buang';ikon(h,'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13','Hapus jadwal');a.append(h)};
-aksi();c.append(a);return c}));
+aksi();idt.append(a);detail.append(idt)});
+sum.append(kepala,ringkas);c.append(sum,detail);return c}));
 const spPilih=$('sp').value;$('sp').replaceChildren(opsiKosong('— Pilih latihan —'),...profil.map(p=>{const o=el('option',p.nama);o.value=p.id;return o}));$('sp').value=profil.some(p=>p.id===spPilih)?spPilih:'';kelompok();hr()}
 function tab(k){$('kal').hidden=!k;$('daftar').hidden=k;$('form').hidden=true;$('t1').className=k?'':'on';$('t2').className=k?'on':'';if(k)kal()}
 $('t1').onclick=()=>tab(false);$('t2').onclick=()=>tab(true);
