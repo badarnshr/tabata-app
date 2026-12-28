@@ -15,12 +15,12 @@ Status per 27 Desember 2026: audit UI/UX dan grafik tren selesai, berikutnya sar
 ### Kalender dan evaluasi
 - [x] Kalender dengan hari latihan bebas, program 1–12 minggu (form kosong & reset saat ganti tanggal)
 - [x] Penanda visual tanggal hari ini di Kalender
-- [x] Kartu sesi ringkas & dikelompokkan (per kelompok, status, dan jadwal/spontan), tombol mulai mini di depan, detail & hapus saat dibuka
+- [x] Kartu sesi ringkas & dikelompokkan (per kelompok, status, dan jadwal/spontan): nama kelompok polos di luar kartu, status di dalam kartu, daftar latihan tunggal tanpa duplikasi, tombol mulai mini di depan, detail & hapus di bawah nama latihan saat dibuka
 - [x] Hapus jadwal satuan atau sekaligus dengan jadwal berikutnya dalam seri
 - [x] Profil kelompok (Saya, Atlet A, dan seterusnya)
-- [x] Status sesi: tepat, disusulkan (simpan tanggal dikerjakan), sebagian, terlewat
+- [x] Status sesi terjadwal: tepat, disusulkan (simpan tanggal dikerjakan), sebagian, terlewat; sesi spontan: selesai / sebagian
 - [x] Penilaian kesulitan 1–5 dan catatan
-- [x] Rekap bulanan per kelompok
+- [x] Rekap bulanan per kelompok (kepatuhan terjadwal + jumlah sesi spontan)
 - [x] Agenda mendatang: besok, 3 hari, 7 hari
 - [x] Grafik tren latihan (sesi per minggu, 8 minggu terakhir, warna beda per bulan)
 
@@ -51,5 +51,5 @@ Status per 27 Desember 2026: audit UI/UX dan grafik tren selesai, berikutnya sar
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
 ## Catatan terakhir
-- Terakhir: perbaikan alur kalender (`disusulkan` + `tglSelesai`, reset form jadwal, hapus seri, penanda hari ini) dan kartu sesi ringkas dikelompokkan dengan tombol mulai mini di depan.
+- Terakhir: penyempurnaan kartu sesi kalender (nama kelompok polos di luar kartu, status di dalam kartu, tanpa duplikasi daftar) dan pemisahan label status `selesai` untuk sesi spontan + info `+N spontan` di rekap.
 - File: `index.html`, `style.css`, `app.js`, `kalender.js` (dimuat setelah `app.js`), `manifest.json`, `icon-192.png`, `icon-512.png`, `sw.js`, `ROADMAP`, `catatan-proyek.txt`.

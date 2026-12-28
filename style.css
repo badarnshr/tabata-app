@@ -91,28 +91,31 @@ select,#catatan{font:inherit;color:inherit;background:var(--card);border:1px sol
 #hr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}#hr button{padding:10px 0}#hr .on{background:var(--ink);color:var(--bg)}
 .tambahk{display:flex;gap:6px;margin-bottom:8px}.tambahk input{flex:1;min-width:0}
 #hari{font-size:2rem;margin:32px 0 14px}
-.card.sesi{border-left:5px solid;padding:12px 14px;margin-bottom:10px}
-.card.sesi summary{list-style:none;cursor:pointer}
-.card.sesi summary::-webkit-details-marker{display:none}
-.kepala{display:flex;align-items:center;gap:8px}
-.kepala small{flex:1;min-width:0}
-.lencana{border-radius:99px;padding:3px 10px;font-size:.8rem;font-weight:600;text-transform:capitalize;white-space:nowrap}
+.sesi-wrap{margin-top:16px}
+.sesi-wrap:first-child{margin-top:0}
+.tab-kel{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 6px}
+.tab-kel strong{font:800 1.2rem/1.2 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--ink)}
+.tag-ekstra{font-size:.82rem;font-weight:500;color:var(--mut)}
+.card.sesi{border-left:5px solid var(--st);border-radius:18px;padding:12px 14px;margin:0}
+.toggle-sesi{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:0;border-radius:0;padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.lencana{border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:600;text-transform:capitalize;white-space:nowrap}
 .lencana i{display:inline-block;width:7px;height:7px;border-radius:9px;margin-right:5px}
-.panah{color:var(--mut);font-size:.9rem;line-height:1;transition:transform .2s}
-.card.sesi[open] .panah{transform:rotate(180deg)}
-.daftar-ringkas{margin-top:6px;display:flex;flex-direction:column;gap:6px}
-.baris-ringkas{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.baris-ringkas b{font:600 1.1rem/1.25 Barlow,system-ui,sans-serif;overflow-wrap:anywhere}
+.panah{color:var(--mut);font-size:.85rem;line-height:1;transition:transform .2s;padding-right:4px}
+.sesi-wrap.buka .panah{transform:rotate(180deg)}
+.baris-sesi+.baris-sesi{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.baris-utama{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.baris-utama b{font:600 1.12rem/1.25 Barlow,system-ui,sans-serif;overflow-wrap:anywhere}
 .mini-go{width:34px;height:34px;padding:0;flex:none;display:grid;place-items:center;font-size:.85rem;background:var(--go);border-color:var(--go);color:#fff}
-.card.sesi[open] .detail-sesi{margin-top:10px;animation:buka .25s ease-out}
-@media(prefers-reduced-motion:reduce){.panah{transition:none}.card.sesi[open] .detail-sesi{animation:none}}
-.item-detail{padding:10px 0 2px;border-top:1px solid var(--line)}
-.item-detail b{display:block;font:600 1rem/1.3 Barlow,system-ui,sans-serif;margin-bottom:2px}
-.item-detail small{display:block}
-.nilaik{margin-top:6px}.nilaik strong{font-size:1.05rem}.cat{margin:4px 0 0;color:var(--mut)}
-.sesi .acts{margin-top:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-.sesi .buang{padding:7px 12px}
-.tanyah{flex:1 0 100%;font-weight:600}
+.baris-detail{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap;animation:buka .22s ease-out}
+.baris-detail[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.panah{transition:none}.baris-detail{animation:none}}
+.detail-info{flex:1;min-width:140px}
+.detail-info small{display:block}
+.nilaik{margin-top:4px}.nilaik strong{font-size:1rem}.cat{margin:3px 0 0;color:var(--mut);font-size:.92rem}
+.sesi .acts{margin:0;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.sesi .acts:has(.tanyah){flex:1 0 100%;margin-top:4px}
+.sesi .buang{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.tanyah{flex:1 0 100%;font-weight:600;font-size:.92rem}
 #isihari{margin-bottom:28px}
 #nilai{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 40px}
 #nilai>div{max-width:420px;margin:auto}#nilai button{width:100%;margin-bottom:8px}

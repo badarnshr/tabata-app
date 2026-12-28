@@ -1,10 +1,10 @@
-const WARNA={tepat:'#149e00',disusulkan:'#0090c4',sebagian:'#d99a00',terlewat:'#f0002f',dijadwalkan:'#999'};
+const WARNA={tepat:'#149e00',selesai:'#9b72ff',disusulkan:'#0090c4',sebagian:'#d99a00',terlewat:'#f0002f',dijadwalkan:'#999'};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 profil.forEach((p,i)=>p.id=p.id||'p'+i+uid());save();
 let jadwal=[];try{const a=JSON.parse(localStorage.getItem('tabata-jadwal'));if(Array.isArray(a))jadwal=a}catch(e){}
 const simpanJ=()=>{try{localStorage.setItem('tabata-jadwal',JSON.stringify(jadwal))}catch(e){alertKal.textContent='Browser menolak menyimpan.'}};
-const status=e=>e.status==='digeser'?'disusulkan':(e.status||(e.tgl<iso(new Date())?'terlewat':'dijadwalkan'));
+const status=e=>e.status==='digeser'?'disusulkan':(e.ekstra&&e.status==='tepat'?'selesai':(e.status||(e.tgl<iso(new Date())?'terlewat':'dijadwalkan')));
 $('simpan').onclick=()=>{const p=baca();p.id=ed<0?uid():profil[ed].id;if(ed<0)profil.push(p);else profil[ed]=p;save();tutup()};
 $('daftar').insertAdjacentHTML('beforebegin','<div id="tab"><button class="on" id="t1">Latihan</button><button id="t2">Kalender</button></div>');
 $('form').insertAdjacentHTML('afterend',`<section id="kal" hidden><div><div class="bln"><button id="mundur" aria-label="Bulan sebelumnya">‹</button><b id="bulan"></b><button id="maju" aria-label="Bulan berikutnya">›</button></div><div id="grid"></div><p class="ket" id="ket"></p><div id="rekap"></div></div><div><h2 id="hari"></h2><div id="isihari"></div><details id="fj"><summary>+ Jadwalkan latihan</summary><p class="tgl-form" id="tglForm"></p><p class="lb">Latihan</p><select id="sp" aria-label="Latihan"></select><p class="lb">Kelompok</p><select id="siapa" aria-label="Kelompok latihan"></select><div class="tambahk"><input id="kbaru" maxlength="30" placeholder="Kelompok baru, mis. Atlet A"><button id="kadd">Tambah</button></div><div id="khapus"></div><p class="lb">Hari latihan</p><div id="hr"></div><p class="lb">Lama program</p><select id="ulang" aria-label="Lama program"><option value="">— Pilih lama program —</option><option value="1">1 minggu</option><option value="2">2 minggu</option><option value="4">4 minggu</option><option value="8">8 minggu</option><option value="12">12 minggu</option></select><div class="row"><button class="main" id="tambah">Jadwalkan</button></div><p><small id="alertKal"></small></p></details></div></section>`);
@@ -33,36 +33,42 @@ const g=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(h=>el('small',h));for(le
 for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const t=iso(new Date(y,m,d)),b=el('button',d,()=>{pilihTanggal(t);kal()});b.append(el('br',''));if(t===pilih)b.classList.add('pilih');if(t===hariIni){b.classList.add('hari-ini');b.setAttribute('aria-current','date');b.title='Hari ini'}
 jadwal.filter(e=>e.tgl===t).slice(0,3).forEach(e=>{const i=el('i','');i.style.background=WARNA[status(e)];b.append(i)});g.push(b)}
 $('grid').replaceChildren(...g);
-const bulanIni=jadwal.filter(e=>e.tgl.startsWith(iso(bln).slice(0,7))&&!e.ekstra);
-$('rekap').replaceChildren(...kel.map(k=>k.id).map(w=>{const a=bulanIni.filter(e=>e.siapa===w&&status(e)!=='dijadwalkan');if(!a.length)return '';
-const n=s=>a.filter(e=>status(e)===s).length,r=a.filter(e=>e.skala),c=el('div','');c.className='card';
-c.append(el('b',namaK(w)),el('div',`${n('tepat')+n('disusulkan')} dari ${a.length} sesi terlaksana`),el('small',`${n('tepat')} tepat, ${n('disusulkan')} disusulkan, ${n('sebagian')} sebagian, ${n('terlewat')} terlewat`+(r.length?` · rata-rata kesulitan ${(r.reduce((x,e)=>x+e.skala,0)/r.length).toFixed(1)}`:'')));return c}));
+const bulanAll=jadwal.filter(e=>e.tgl.startsWith(iso(bln).slice(0,7)));
+const bulanIni=bulanAll.filter(e=>!e.ekstra);
+$('rekap').replaceChildren(...kel.map(k=>k.id).map(w=>{const a=bulanIni.filter(e=>e.siapa===w&&status(e)!=='dijadwalkan'),sp=bulanAll.filter(e=>e.siapa===w&&e.ekstra);if(!a.length&&!sp.length)return '';
+const n=s=>a.filter(e=>status(e)===s).length,r=a.filter(e=>e.skala),c=el('div',''),infoSp=sp.length?` · +${sp.length} spontan`:'';c.className='card';
+c.append(el('b',namaK(w)),...(a.length?[el('div',`${n('tepat')+n('disusulkan')} dari ${a.length} sesi terlaksana`),el('small',`${n('tepat')} tepat, ${n('disusulkan')} disusulkan, ${n('sebagian')} sebagian, ${n('terlewat')} terlewat`+(r.length?` · rata-rata kesulitan ${(r.reduce((x,e)=>x+e.skala,0)/r.length).toFixed(1)}`:'')+infoSp)]:[el('div',`${sp.length} sesi spontan`),el('small','Di luar jadwal program')]));return c}));
 const teksHari=new Date(pilih+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
 $('hari').textContent=teksHari+(pilih===hariIni?' · Hari ini':'');
 $('tglForm').textContent='Mulai tanggal: '+teksHari;
 const grup=[],petaGrup=new Map();
 jadwal.filter(e=>e.tgl===pilih).forEach(e=>{const st=status(e),key=`${e.siapa}|${st}|${e.ekstra?1:0}`;let g=petaGrup.get(key);if(!g){g={siapa:e.siapa,st,ekstra:!!e.ekstra,items:[]};petaGrup.set(key,g);grup.push(g)}g.items.push(e)});
-$('isihari').replaceChildren(...grup.map(g=>{const c=el('details',''),sum=el('summary',''),kepala=el('div',''),lencana=el('span',g.st),titik=el('i',''),panah=el('span','▾'),ringkas=el('div',''),detail=el('div','');
-c.className='card sesi';c.style.borderLeftColor=WARNA[g.st];kepala.className='kepala';lencana.className='lencana';lencana.style.background=WARNA[g.st]+'26';titik.style.background=WARNA[g.st];lencana.prepend(titik);
+$('isihari').replaceChildren(...grup.map(g=>{const wrap=el('div',''),tabKel=el('div',''),toggle=el('button',''),lencana=el('span',g.st),titik=el('i',''),panah=el('span','▾'),c=el('div',''),details=[];
+wrap.className='sesi-wrap';wrap.style.setProperty('--st',WARNA[g.st]);
+tabKel.className='tab-kel';tabKel.append(el('strong',namaK(g.siapa)));
+if(g.ekstra){const ex=el('span','· di luar jadwal');ex.className='tag-ekstra';tabKel.append(ex)}
+toggle.type='button';toggle.className='toggle-sesi';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',`${g.st}, tampilkan detail ${namaK(g.siapa)}`);
+lencana.className='lencana';lencana.style.background=WARNA[g.st]+'26';titik.style.background=WARNA[g.st];lencana.prepend(titik);
 panah.className='panah';panah.setAttribute('aria-hidden','true');
-kepala.append(el('small',namaK(g.siapa)+(g.ekstra?' · di luar jadwal':'')),lencana,panah);
-ringkas.className='daftar-ringkas';detail.className='detail-sesi';
-g.items.forEach(e=>{const p=profil.find(x=>x.id===e.pid),judul=p?p.nama:e.nama,br=el('div','');br.className='baris-ringkas';br.append(el('b',judul));
-if(p&&!e.status){const go=el('button','▶');go.type='button';go.className='mini-go';go.title='Mulai '+judul;go.setAttribute('aria-label','Mulai '+judul);go.onclick=ev=>{ev.preventDefault();ev.stopPropagation();mulai(p,e.id)};br.append(go)}
-ringkas.append(br);
-const idt=el('div',''),a=el('div','');idt.className='item-detail';
-if(g.items.length>1)idt.append(el('b',judul));
-if(p)idt.append(el('small',`${p.kerja}/${p.rehat} dtk · ${p.ronde} ronde × ${p.set} set · ${mmss(fase(p).reduce((n,x)=>n+x[1],0))}`));
-if(e.tglSelesai&&e.tglSelesai!==e.tgl){const ts=el('div','Dikerjakan '+new Date(e.tglSelesai+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}));ts.className='tgl-selesai';idt.append(ts)}
-if(e.skala){const k=el('div','Kesulitan ');k.className='nilaik';k.append(el('strong',e.skala+'/5'));idt.append(k)}
-if(e.catatan){const q=el('p','“'+e.catatan+'”');q.className='cat';idt.append(q)}
+toggle.append(lencana,panah);
+c.className='card sesi';c.append(toggle);
+const setBuka=()=>{const buka=wrap.classList.toggle('buka');toggle.setAttribute('aria-expanded',String(buka));details.forEach(d=>d.hidden=!buka)};
+toggle.onclick=setBuka;
+g.items.forEach(e=>{const p=profil.find(x=>x.id===e.pid),judul=p?p.nama:e.nama,row=el('div',''),utama=el('div',''),det=el('div',''),info=el('div',''),a=el('div','');
+row.className='baris-sesi';utama.className='baris-utama';utama.append(el('b',judul));utama.onclick=setBuka;
+if(p&&!e.status){const go=el('button','▶');go.type='button';go.className='mini-go';go.title='Mulai '+judul;go.setAttribute('aria-label','Mulai '+judul);go.onclick=ev=>{ev.stopPropagation();mulai(p,e.id)};utama.append(go)}
+det.className='baris-detail';det.hidden=true;info.className='detail-info';
+if(p)info.append(el('small',`${p.kerja}/${p.rehat} dtk · ${p.ronde} ronde × ${p.set} set · ${mmss(fase(p).reduce((n,x)=>n+x[1],0))}`));
+if(e.tglSelesai&&e.tglSelesai!==e.tgl){const ts=el('div','Dikerjakan '+new Date(e.tglSelesai+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}));ts.className='tgl-selesai';info.append(ts)}
+if(e.skala){const k=el('div','Kesulitan ');k.className='nilaik';k.append(el('strong',e.skala+'/5'));info.append(k)}
+if(e.catatan){const q=el('p','“'+e.catatan+'”');q.className='cat';info.append(q)}
 a.className='acts';
 const aksi=()=>{a.replaceChildren();const h=el('button','',()=>{const lanjutan=!e.status?jadwal.filter(x=>x!==e&&!x.status&&x.tgl>e.tgl&&cocokSeri(x,e)):[];
 const n=el('button','Batal',aksi);
 if(lanjutan.length){const t=el('span',`Hapus jadwal ini? Ada ${lanjutan.length} sesi berikutnya yang belum dijalankan.`),y1=el('button','Hanya tanggal ini',()=>{jadwal=jadwal.filter(x=>x!==e);simpanJ();kal()}),y2=el('button',`Ini & ${lanjutan.length} berikutnya`,()=>{const buang=new Set([e,...lanjutan]);jadwal=jadwal.filter(x=>!buang.has(x));simpanJ();kal()});t.className='tanyah';y1.className='hapus-satu';y2.className='main hapus';a.replaceChildren(t,n,y1,y2)}
 else{const t=el('span','Hapus jadwal ini?'),y=el('button','Ya, hapus',()=>{jadwal=jadwal.filter(x=>x!==e);simpanJ();kal()});t.className='tanyah';y.className='main hapus';a.replaceChildren(t,n,y)}});h.className='buang';ikon(h,'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13','Hapus jadwal');a.append(h)};
-aksi();idt.append(a);detail.append(idt)});
-sum.append(kepala,ringkas);c.append(sum,detail);return c}));
+aksi();det.append(info,a);details.push(det);row.append(utama,det);c.append(row)});
+wrap.append(tabKel,c);return wrap}));
 const spPilih=$('sp').value;$('sp').replaceChildren(opsiKosong('— Pilih latihan —'),...profil.map(p=>{const o=el('option',p.nama);o.value=p.id;return o}));$('sp').value=profil.some(p=>p.id===spPilih)?spPilih:'';kelompok();hr()}
 function tab(k){$('kal').hidden=!k;$('daftar').hidden=k;$('form').hidden=true;$('t1').className=k?'':'on';$('t2').className=k?'on':'';if(k)kal()}
 $('t1').onclick=()=>tab(false);$('t2').onclick=()=>tab(true);
@@ -75,7 +81,7 @@ mulai=(p,id)=>{const hari=iso(new Date()),lalu=iso(new Date(Date.now()-7*864e5))
 aktif={p,e:id?a.find(e=>e.id===id):(saya.find(e=>e.tgl===hari)||saya.filter(e=>e.tgl<hari&&e.tgl>=lalu).sort((x,y)=>y.tgl.localeCompare(x.tgl))[0])};catat=null;mulai0(p)};
 function rekam(penuh){if(!aktif||catat)return;const hari=iso(new Date());let e=aktif.e;
 if(!e){e={id:uid(),tgl:hari,pid:aktif.p.id,nama:aktif.p.nama,siapa:'saya',ekstra:true};jadwal.push(e)}
-e.status=!penuh?'sebagian':e.tgl===hari?'tepat':'disusulkan';e.tglSelesai=hari;catat=e;simpanJ()}
+e.status=!penuh?'sebagian':e.ekstra?'selesai':e.tgl===hari?'tepat':'disusulkan';e.tglSelesai=hari;catat=e;simpanJ()}
 selesai=()=>{selesai0();rekam(true)};
 keluar=()=>{if(q.slice(0,i).some(f=>f[0]==='Latihan'))rekam(false);keluar0();if(catat){$('catatan').value='';$('nilai').hidden=false}else if(!$('kal').hidden)kal()};
 $('ya').onclick=keluar;
@@ -109,7 +115,7 @@ const sudahPop=new Set();
 const kal1=kal;
 kal=()=>{kal1();const bulan=iso(bln).slice(0,7);
 $('grid').querySelectorAll('button').forEach(b=>{const t=bulan+'-'+String(parseInt(b.textContent)).padStart(2,'0');
-const a=jadwal.filter(e=>e.tgl===t),s=['tepat','disusulkan','sebagian'].find(x=>a.some(e=>status(e)===x));
+const a=jadwal.filter(e=>e.tgl===t),s=['tepat','selesai','disusulkan','sebagian'].find(x=>a.some(e=>status(e)===x));
 if(!s)return;b.classList.add('menang');b.style.setProperty('--w',WARNA[s]);
 if(!$('kal').hidden&&!sudahPop.has(t)){sudahPop.add(t);b.classList.add('pop')}})};
 /* Animasi layar selesai */
