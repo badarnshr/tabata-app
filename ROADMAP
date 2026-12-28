@@ -1,6 +1,6 @@
 # Peta Jalan Aplikasi Tabata
 
-Status per 25 Desember 2026: audit UI/UX selesai, berikutnya grafik tren.
+Status per 27 Desember 2026: audit UI/UX dan grafik tren selesai, berikutnya saran penyesuaian latihan.
 
 ## Sudah selesai
 
@@ -10,6 +10,7 @@ Status per 25 Desember 2026: audit UI/UX selesai, berikutnya grafik tren.
 - [x] Timer dengan warna per fase, hitung mundur, dan peluit
 - [x] Jeda, lewati, bisu, dan konfirmasi berhenti
 - [x] Tampilan tegak dan mendatar, mode gelap
+- [x] Perbaiki pesan saat berhenti latihan
 
 ### Kalender dan evaluasi
 - [x] Kalender dengan hari latihan bebas, program 1–12 minggu
@@ -18,6 +19,7 @@ Status per 25 Desember 2026: audit UI/UX selesai, berikutnya grafik tren.
 - [x] Penilaian kesulitan 1–5 dan catatan
 - [x] Rekap bulanan per kelompok
 - [x] Agenda mendatang: besok, 3 hari, 7 hari
+- [x] Grafik tren latihan (sesi per minggu, 8 minggu terakhir, warna beda per bulan)
 
 ### Data
 - [x] Cadangkan data (sudah dites)
@@ -38,15 +40,13 @@ Status per 25 Desember 2026: audit UI/UX selesai, berikutnya grafik tren.
 - [x] Font "Melaju" untuk nama aplikasi dan angka durasi
 - [x] Ubin kemenangan di Kalender
 - [x] Transisi tab halus dan posisinya tetap
-
-## Belum selesai
-- [x] Perbaiki pesan saat berhenti latihan
 - [x] Samakan warna merah dan perbaiki kontras
 - [x] Tombol "Buat latihan baru" di mode gelap
-- [x] Grafik tren latihan (sesi per minggu, warna beda per bulan)
+
+## Belum selesai
 - [ ] Saran penyesuaian latihan  <- BERIKUTNYA
 - [ ] Pengaturan suara tambahan (volume, pilihan bunyi) dan notifikasi
 
 ## Catatan terakhir
-- Terakhir: agenda mendatang tampil di tab Kalender.
-- File: index.html, style.css, app.js, kalender.js (dimuat setelah app.js), manifest.json, icon-192.png, icon-512.png, sw.js, ROADMAP.md
+- Terakhir: grafik tren mingguan, perbaikan kontras/warna tombol, dukungan mode gelap tombol buat latihan baru, dan penyesuaian `index.html`.
+- File: `index.html`, `style.css`, `app.js`, `kalender.js` (dimuat setelah `app.js`), `manifest.json`, `icon-192.png`, `icon-512.png`, `sw.js`, `ROADMAP`, `catatan-proyek.txt`.

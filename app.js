@@ -38,7 +38,7 @@ function mulai(p){q=fase(p);i=0;sisa=0;try{ac=ac||new AudioContext();ac.resume()
 labelBisu();$('tanya').hidden=true;$('kontrol').hidden=false;$('run').style.color='';$('kegiatan').textContent=p.nama;$('run').hidden=false;$('jeda').textContent='Jeda';$('stop').textContent='Berhenti';$('jeda').hidden=$('lewati').hidden=false;end=Date.now()+q[0][1]*1000;last=0;awake();try{$('run').requestFullscreen().catch(()=>{})}catch(e){}q[0][0]==='Latihan'?pluit(1):bip(880);clearInterval(timer);timer=setInterval(tick,100);tick()}
 function tick(){let now=Date.now(),ganti=false;while(i<q.length&&now>=end){i++;ganti=true;if(i<q.length)end+=q[i][1]*1000}
 if(i>=q.length)return selesai();if(ganti){q[i][0]==='Latihan'?pluit(1):q[i-1][0]==='Latihan'?pluit(2):bip(600,.4);last=0}
-const [n,d,w,t]=q[i],s=Math.ceil((end-now)/1000);if(s<=3&&s!==last){bip(880);last=s}
+const [n,d,w,t]=q[i],s=Math.ceil((end-now)/1000);if(s>0&&s<=3&&s<d&&s!==last){bip(880);last=s}
 $('run').classList.toggle('besar',n!=='Latihan'||!q[i][4]);
 $('run').style.background=w;$('fase').textContent=n;$('angka').textContent=s>59?mmss(s):s;$('hitung').textContent=t;$('isi').style.strokeDashoffset=Math.max(0,(end-now)/(d*10));
 const berikut=q.slice(i+1).find(f=>f[0]==='Latihan');
@@ -83,10 +83,14 @@ $('yapulih').onclick=()=>{
   let data;
   try{
     data=JSON.parse($('masuk').value.trim());
-    if(!Array.isArray(JSON.parse(data.tabata)))throw 0;
+    if(!data||typeof data!=='object'||Array.isArray(data))throw 0;
+    if(typeof data.tabata!=='string'||!Array.isArray(JSON.parse(data.tabata)))throw 0;
     ['tabata-jadwal','tabata-kelompok'].forEach(k=>{
-      if(data[k]&&!Array.isArray(JSON.parse(data[k])))throw 0;
+      if(data[k]!==null&&data[k]!==undefined){
+        if(typeof data[k]!=='string'||!Array.isArray(JSON.parse(data[k])))throw 0;
+      }
     });
+    if(data['tabata-bisu']!==null&&data['tabata-bisu']!==undefined&&data['tabata-bisu']!=='0'&&data['tabata-bisu']!=='1')throw 0;
   }catch(e){
     $('info').textContent='Teks cadangan tidak cocok. Pastikan tersalin utuh.';
     return;

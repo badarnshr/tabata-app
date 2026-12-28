@@ -52,8 +52,8 @@ $('tambah').onclick=()=>{const p=profil.find(x=>x.id===$('sp').value),w=$('siapa
 let n=0;for(let k=0;k<7*+$('ulang').value;k++){const d=new Date(pilih+'T00:00');d.setDate(d.getDate()+k);const t=iso(d);if(!hariPilih.has(d.getDay())||jadwal.some(e=>e.tgl===t&&e.pid===p.id&&e.siapa===w&&!e.status))continue;jadwal.push({id:uid(),tgl:t,pid:p.id,nama:p.nama,siapa:w});n++}
 simpanJ();pesan.textContent=n?`${n} sesi dijadwalkan untuk ${namaK(w)}.`:'Tidak ada sesi baru (sudah terjadwal).';kal()};
 const mulai0=mulai,selesai0=selesai,keluar0=keluar;
-mulai=(p,id)=>{const hari=iso(new Date()),lalu=iso(new Date(Date.now()-7*864e5)),a=jadwal.filter(e=>e.pid===p.id&&!e.status);
-aktif={p,e:a.find(e=>e.id===id)||a.find(e=>e.tgl===hari)||a.filter(e=>e.tgl<hari&&e.tgl>=lalu).sort((x,y)=>y.tgl.localeCompare(x.tgl))[0]};catat=null;mulai0(p)};
+mulai=(p,id)=>{const hari=iso(new Date()),lalu=iso(new Date(Date.now()-7*864e5)),a=jadwal.filter(e=>e.pid===p.id&&!e.status),saya=a.filter(e=>e.siapa==='saya');
+aktif={p,e:id?a.find(e=>e.id===id):(saya.find(e=>e.tgl===hari)||saya.filter(e=>e.tgl<hari&&e.tgl>=lalu).sort((x,y)=>y.tgl.localeCompare(x.tgl))[0])};catat=null;mulai0(p)};
 function rekam(penuh){if(!aktif||catat)return;const hari=iso(new Date());let e=aktif.e;
 if(!e){e={id:uid(),tgl:hari,pid:aktif.p.id,nama:aktif.p.nama,siapa:'saya',ekstra:true};jadwal.push(e)}
 e.status=!penuh?'sebagian':e.tgl===hari?'tepat':'digeser';catat=e;simpanJ()}
