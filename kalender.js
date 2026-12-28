@@ -58,7 +58,7 @@ g.items.forEach(e=>{const p=profil.find(x=>x.id===e.pid),judul=p?p.nama:e.nama,r
 row.className='baris-sesi';utama.className='baris-utama';utama.append(el('b',judul));utama.onclick=setBuka;
 if(p&&!e.status){const go=el('button','▶');go.type='button';go.className='mini-go';go.title='Mulai '+judul;go.setAttribute('aria-label','Mulai '+judul);go.onclick=ev=>{ev.stopPropagation();mulai(p,e.id)};utama.append(go)}
 det.className='baris-detail';det.hidden=true;info.className='detail-info';
-if(p)info.append(el('small',`${p.kerja}/${p.rehat} dtk · ${p.ronde} ronde × ${p.set} set · ${mmss(fase(p).reduce((n,x)=>n+x[1],0))}`));
+if(p){info.append(el('small',`${p.kerja}/${p.rehat} dtk · ${p.ronde} ronde × ${p.set} set · ${mmss(fase(p).reduce((n,x)=>n+x[1],0))}`));if(p.gerak&&p.gerak.length){const gr=el('div',''),lb=el('span','Gerakan: ');gr.className='gerak-sesi';lb.className='label-gerak';gr.append(lb,p.gerak.join(' · '));info.append(gr)}}
 if(e.tglSelesai&&e.tglSelesai!==e.tgl){const ts=el('div','Dikerjakan '+new Date(e.tglSelesai+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}));ts.className='tgl-selesai';info.append(ts)}
 if(e.skala){const k=el('div','Kesulitan ');k.className='nilaik';k.append(el('strong',e.skala+'/5'));info.append(k)}
 if(e.catatan){const q=el('p','“'+e.catatan+'”');q.className='cat';info.append(q)}

@@ -111,6 +111,8 @@ select,#catatan{font:inherit;color:inherit;background:var(--card);border:1px sol
 @media(prefers-reduced-motion:reduce){.panah{transition:none}.baris-detail{animation:none}}
 .detail-info{flex:1;min-width:140px}
 .detail-info small{display:block}
+.gerak-sesi{margin-top:4px;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere}
+.label-gerak{color:var(--mut)}
 .nilaik{margin-top:4px}.nilaik strong{font-size:1rem}.cat{margin:3px 0 0;color:var(--mut);font-size:.92rem}
 .sesi .acts{margin:0;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .sesi .acts:has(.tanyah){flex:1 0 100%;margin-top:4px}
